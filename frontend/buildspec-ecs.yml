@@ -1,0 +1,52 @@
+# Do not change version. This is the version of aws buildspec, not the version of your buldspec file.
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+    commands: 
+      - cat /etc/os-release
+
+  pre_build:
+    commands:
+      - echo "Download Env File and place in respected root directory"
+      - aws ssm get-parameter --name /zomohealth-dev/frontend/admin/env --with-decryption --query "Parameter.Value" --output text > admin/.env
+      - aws ssm get-parameter --name /zomohealth-dev/frontend/user/env --with-decryption --query "Parameter.Value" --output text > user/.env
+
+  build:
+    commands:
+      # Build the Code    
+      - echo Build started on `date`
+      # Build the Docker Image
+      - echo "Building Docker image..."
+      - export IMAGE_TAG=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c 1-7)  # Unique tag for Docker image
+      - echo "Building image with - $IMAGE_TAG"
+      - docker images
+      - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 128871332685.dkr.ecr.us-east-1.amazonaws.com
+#      - docker build -t 128871332685.dkr.ecr.us-east-1.amazonaws.com/zomohealth-frontend -t 128871332685.dkr.ecr.us-east-1.amazonaws.com/zomohealth-frontend:$IMAGE_TAG .
+      - docker build --file Dockerfile-admin -t 128871332685.dkr.ecr.us-east-1.amazonaws.com/zomohealth-frontend-admin -t 128871332685.dkr.ecr.us-east-1.amazonaws.com/zomohealth-frontend-admin:$IMAGE_TAG .
+      - docker build --file Dockerfile-user -t 128871332685.dkr.ecr.us-east-1.amazonaws.com/zomohealth-frontend-user -t 128871332685.dkr.ecr.us-east-1.amazonaws.com/zomohealth-frontend-user:$IMAGE_TAG .
+      - echo "Docker image built"
+      - docker images
+
+  post_build:
+    commands:
+      - echo "Pushing Admin  Docker image to ECR..."
+      - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 128871332685.dkr.ecr.us-east-1.amazonaws.com/zomohealth-frontend-admin
+      - docker push 128871332685.dkr.ecr.us-east-1.amazonaws.com/zomohealth-frontend-admin
+      - docker push 128871332685.dkr.ecr.us-east-1.amazonaws.com/zomohealth-frontend-admin:$IMAGE_TAG
+      - echo "Docker Admin image pushed to ECR"
+      
+      - echo "Pushing User  Docker image to ECR..."
+      - aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 128871332685.dkr.ecr.us-east-1.amazonaws.com/zomohealth-frontend-user
+      - docker push 128871332685.dkr.ecr.us-east-1.amazonaws.com/zomohealth-frontend-user
+      - docker push 128871332685.dkr.ecr.us-east-1.amazonaws.com/zomohealth-frontend-user:$IMAGE_TAG
+      - echo "Docker User image pushed to ECR"
+
+       # Optionally, trigger a deployment to your Fargate service
+
+      - echo "Updating Fargate service..."
+      - aws ecs update-service --cluster zomohelath-dev --service zomohealth-frontend-admin  --force-new-deployment
+      - aws ecs update-service --cluster zomohelath-dev --service zomohealth-frontend-user  --force-new-deployment
+      - echo "Fargate service updated"
+      

@@ -1,0 +1,185 @@
+// Libraries
+import { useState } from 'react';
+import TableBody from '@mui/material/TableBody';
+import TableCell from '@mui/material/TableCell';
+import TableHead from '@mui/material/TableHead';
+import TableRow from '@mui/material/TableRow';
+import TableSortLabel from '@mui/material/TableSortLabel';
+import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
+import _map from 'lodash/map';
+import _size from 'lodash/size';
+
+// Common Components
+import TableContainer from '@/components/Table';
+import TableRowsSkeleton from '@/components/Skeleton/tableRowsSkeleton';
+import ActionButton from '@/components/Table/actionButton';
+import DeleteConfirmation from '@/components/Modal/deleteConfirmation';
+
+// Utils
+import {
+  EMPTY_FIELD,
+  DATA_NOT_FOUND,
+  START_SEARCHING_TO_SEE_RESULTS,
+  NULL,
+} from '@common/constants/defaults';
+import { emotionalWellBeingSurveyListsColumns } from '@/utils/tableColumns';
+import { updatePageAndRefresh } from '@common/helpers/defaults';
+import { useServerToast, useErrorToast } from '@/utils/serverError';
+import { useTableControls } from '@/utils/useTableControls';
+
+// Icons
+import { DeleteIcon } from '@/images/table';
+
+// API
+import { useApiQueries } from '@/api';
+
+const Table = ({
+  loading,
+  filtersFlag,
+  currentPage,
+  currentLimit,
+  copyList,
+  sortingData,
+  paginate,
+  refresh,
+  setLoading,
+  setCopyListActions,
+}: any) => {
+  const { deleteQuery } = useApiQueries();
+  const serverErrorToast = useServerToast();
+  const successToast = useErrorToast('success');
+
+  const [recordId, setRecordId] = useState<object | null | any>(NULL);
+  const [deleteConfirmationModal, setDeleteConfirmationModal] = useState(false);
+
+  const { page, order, orderBy, handleSort, handlePageChange } =
+    useTableControls({
+      currentPage,
+      currentLimit,
+      sortingData,
+      totalCount: paginate?.total,
+      refresh,
+      basePath: '/hra/eha/list',
+    });
+
+  const deleteRecord = async () => {
+    setLoading(true);
+    setDeleteConfirmationModal(!deleteConfirmationModal);
+    try {
+      const response: any = await deleteQuery(
+        '/health-assessment/settings/copy-delete',
+        recordId
+      );
+      if (response?.data?.success) {
+        successToast(
+          'Emotional well-being survey list has been deleted successfully.'
+        );
+        setRecordId(NULL);
+        return updatePageAndRefresh(
+          currentPage,
+          copyList,
+          currentLimit,
+          sortingData,
+          handlePageChange,
+          refresh
+        );
+      }
+      setLoading(false);
+      setRecordId(NULL);
+      serverErrorToast(response);
+    } catch (error) {
+      setLoading(false);
+      setRecordId(NULL);
+      return serverErrorToast(error);
+    }
+  };
+
+  return (
+    <Box>
+      <DeleteConfirmation
+        openModal={deleteConfirmationModal}
+        toggle={() => setDeleteConfirmationModal(!deleteConfirmationModal)}
+        deleteRecord={deleteRecord}
+        setRecordId={setRecordId}
+        title='list'
+      />
+      <TableContainer
+        page={page}
+        paginate={paginate}
+        handlePageChange={handlePageChange}
+      >
+        <TableHead>
+          <TableRow>
+            {_map(
+              emotionalWellBeingSurveyListsColumns,
+              (column: any, index: number) => (
+                <TableCell
+                  key={index}
+                  align={column?.align}
+                  width={column?.width}
+                >
+                  {column.orderBy ? (
+                    <TableSortLabel
+                      active={orderBy === column.orderBy}
+                      direction={orderBy === column.orderBy ? order : 'asc'}
+                      onClick={() => handleSort(column.orderBy)}
+                    >
+                      {column.title}
+                    </TableSortLabel>
+                  ) : (
+                    column.title
+                  )}
+                </TableCell>
+              )
+            )}
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {loading ? (
+            <TableRowsSkeleton
+              columnNum={_size(emotionalWellBeingSurveyListsColumns)}
+              rowsNum={_size(copyList) || 5}
+            />
+          ) : _size(copyList) === 0 ? (
+            <TableRow>
+              <TableCell
+                colSpan={_size(emotionalWellBeingSurveyListsColumns)}
+                align='center'
+              >
+                {filtersFlag ? DATA_NOT_FOUND : START_SEARCHING_TO_SEE_RESULTS}
+              </TableCell>
+            </TableRow>
+          ) : (
+            _map(copyList, (list: any, index: any) => (
+              <TableRow key={index}>
+                <TableCell>
+                  {list?.from_org?.company_name || EMPTY_FIELD}
+                </TableCell>
+                <TableCell>
+                  {list?.to_org?.company_name || EMPTY_FIELD}
+                </TableCell>
+                <TableCell>
+                  <Stack direction='row' alignItems='center' spacing={1.3}>
+                    <ActionButton
+                      icon={<DeleteIcon />}
+                      title='Delete'
+                      onClick={() => {
+                        setRecordId({
+                          id: list?.id,
+                        });
+                        setDeleteConfirmationModal(!deleteConfirmationModal);
+                      }}
+                    />
+                  </Stack>
+                </TableCell>
+              </TableRow>
+            ))
+          )}
+        </TableBody>
+      </TableContainer>
+    </Box>
+  );
+};
+
+export default Table;

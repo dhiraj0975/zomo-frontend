@@ -1,0 +1,341 @@
+/* * {
+  margin: 0;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none;
+  overflow: -moz-scrollbars-none;
+  -webkit-scrollbar: none;
+} */
+
+/* ::-webkit-scrollbar {
+  display: none !important ;
+  width: 0px;
+} */
+
+html {
+  font-size: clamp(12px, 11.2px + 0.25vw, 16px);
+}
+
+/* @media (max-width: 1199px) {
+  html {
+    font-size: clamp(12px, 11.2px + 0.25vw, 16px);
+  }
+} */
+
+/* body { */
+/* padding-right: 0% !important; */
+
+/* scrollbar-width: none !important; */
+/* -ms-overflow-style: none; */
+/* overflow: -moz-scrollbars-none; */
+/* -webkit-scrollbar: none; */
+/* } */
+
+/* @media (max-width: 1550px) {
+  .container {
+    max-width: 1600px !important;
+    background-color: #f5f6fa !important;
+  }
+}
+
+.container {
+  max-width: 1600px !important;
+  background-color: #f5f6fa !important;
+  width: 100%;
+} */
+
+@media (max-width: 680px) {
+  .navbar {
+    margin-top: 0px !important;
+  }
+}
+
+#outlined-basic {
+  padding: 10.5px 14px !important;
+}
+
+.ioYJvy,
+.hCrXTE {
+  margin-bottom: 0px !important;
+}
+
+.navbar {
+  margin-top: 20px;
+}
+
+.card-contant {
+  position: relative;
+}
+
+.card-contant:hover {
+  z-index: 2;
+  transition: all 200ms ease-in;
+  transform: scale(1.03);
+  outline: 1px solid var(--primary-button-back-opacity);
+  color: var(--primary-button-background-color);
+}
+
+/* .bg-ico {
+  display: flex;
+  line-height: 90px;
+  margin: 0 5px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: 0 5px 15px -5px rgba(0, 0, 0, 0.1);
+  opacity: 0.99;
+  background-color: #ffffff;
+} */
+
+.tabicon svg {
+  margin-bottom: 0;
+}
+
+.tabicon .css-aym9vq-MuiButtonBase-root-MuiTab-root {
+  min-height: auto;
+}
+
+.tabs-container-hydrate .MuiButtonBase-root.MuiTab-root {
+  padding: 0 !important;
+  font-size: 14px !important;
+}
+
+.tabs-container-hydrate {
+  border-right: 2px solid var(--primary-button-background-color);
+}
+
+.water::after {
+  top: var(--after-top-offset);
+  left: -52%;
+  height: 210%;
+  background-color: #f5f8f980;
+  animation-delay: 0.7s;
+}
+
+/* .scan_filter {
+  filter: var(--filter--invert);
+} */
+
+.background-progress circle {
+  stroke: #f5f6fa !important;
+}
+
+.tabicon.Mui-selected {
+  border-radius: 0px 100px 100px 0px;
+  background-color: var(--primary-button-back-opacity);
+  color: var(--primary-button-background-color) !important;
+}
+
+.chipstyle {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.walking_chart .recharts-cartesian-grid-vertical line {
+  display: none;
+}
+
+.walking_chart .recharts-cartesian-axis-line {
+  stroke: transparent;
+}
+
+.walking_chart .recharts-text.recharts-label {
+  display: none;
+}
+
+.MuiStepLabel-label.Mui-active,
+.MuiStepLabel-label.Mui-completed {
+  color: var(--progress-bar-color) !important;
+}
+
+.MuiStepLabel-label.MuiStepLabel-alternativeLabel {
+  margin-top: 9px !important;
+  /* margin-bottom: 7px; */
+}
+
+#language-label {
+  margin-left: 2rem !important;
+}
+
+.badge>div>span>.MuiAvatar-colorDefault {
+  background-color: var(--primary-button-back-opacity) !important;
+  color: var(--primary-button-background-color) !important;
+  font-size: 30px !important;
+}
+
+@media (max-width: 768px) {
+  .tabs-container-hydrate .MuiButtonBase-root.MuiTab-root {
+    font-size: 12px !important;
+  }
+}
+
+.profile_name p {
+  color: var(--body-text-color) !important;
+}
+
+/* slider */
+/* .slider-container {
+  position: relative;
+  margin-bottom: 24px;
+  overflow: hidden;
+  border-radius: 18px !important;
+} */
+
+.inactive {
+  display: none;
+}
+
+.slides {
+  height: auto;
+  max-height: 535px;
+  width: 100%;
+  position: relative;
+}
+
+.slide-left {
+  animation: slideInFromLeft 0.5s ease-in-out;
+}
+
+.slide-right {
+  animation: slideInFromRight 0.5s ease-in-out;
+}
+
+@keyframes slideInFromLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+}
+
+.all-dots {
+  width: 100%;
+  /* height: 100%; */
+  position: absolute;
+  display: flex;
+  bottom: 20px;
+  justify-content: center;
+  z-index: 200;
+}
+
+.dotImg {
+  cursor: pointer;
+  height: 0.8rem;
+  width: 0.8rem;
+  margin: 0px 3px;
+  background-color: transparent;
+  border: 2px solid var(--card-background-color);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.active-dot {
+  background-color: var(--card-background-color) !important;
+}
+
+.dashed::after {
+  content: '';
+  border: 1px dashed var(--light-svg-color);
+  height: 100%;
+  display: inline-block;
+  margin-left: 45%;
+  z-index: -1;
+}
+
+@media (max-width: 900px) {
+  .main_widgets {
+    flex-wrap: wrap;
+  }
+
+  .slides {
+    max-height: 335px;
+    /* height: 335px; */
+    /* width: 100%; */
+    /* position: relative; */
+  }
+}
+
+.dialog-popup>div.MuiDialog-container>div {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.MuiRating-icon {
+  color: inherit !important;
+}
+
+.validated-tab {
+  background-color: #ffc080;
+  /* or any other color you prefer */
+}
+
+/* Quizzes Summary animation */
+.pulse {
+  height: 50%;
+  width: 50%;
+  background: #fff;
+  margin: auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pulse:before,
+.pulse:after {
+  content: '';
+  position: absolute;
+  height: 40%;
+  width: 40%;
+  background-color: #fff;
+  border-radius: 50%;
+  opacity: 0.4;
+}
+
+.pulse:before {
+  animation: pulse 2s linear infinite;
+}
+
+.pulse:after {
+  animation: pulse 2s 1s linear infinite;
+}
+
+@keyframes pulse {
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.word-break {
+  word-break: break-all;
+}
+
+.user-select {
+  user-select: none;
+}
+
+.pointer-events {
+  pointer-events: none;
+}

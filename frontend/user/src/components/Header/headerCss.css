@@ -1,0 +1,223 @@
+.submenu {
+  position: absolute;
+  margin-top: 0.6rem;
+  z-index: 1;
+  background-color: var(--body-background-color);
+  padding: 0;
+  box-shadow: 0px 4px 4px 2px #0000001a;
+  list-style: none;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.submenu-item {
+  margin: 5px 0;
+  color: var(--body-text-color);
+  min-width: 222px;
+  list-style: none;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0 !important;
+}
+
+.submenu-item > a > button {
+  width: 100% !important;
+}
+
+@keyframes dissolveAnimation {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.fa {
+  float: inline-end;
+}
+
+.portlet_head {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.portelsideborder {
+  min-width: 8px;
+  max-width: 8px;
+  height: 38px;
+  border-radius: 3px;
+  background-color: #cde2ff !important;
+}
+
+.mobileIcon {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .hidethis {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0;
+  }
+
+  /* .MuiAppBar-root {
+    padding: 13px 17px 20px 17px !important;
+  } */
+
+  .mobileIcon {
+    display: block !important;
+  }
+
+  button.carousel__btn.carousel__btn--next {
+    right: 0% !important;
+  }
+
+  .carousel__img {
+    max-height: 353px;
+  }
+
+  .notificationdropdown {
+    right: auto;
+    left: -221px;
+    border-radius: 12px !important;
+    position: absolute;
+    top: 100%;
+    background-color: #ffff;
+    width: 353px !important;
+    min-width: 353px !important;
+    max-width: 353px !important;
+    max-height: 486px;
+    height: auto;
+  }
+}
+
+.mob_side_bar {
+  background-color: #ffff !important;
+  left: 0px !important;
+  max-width: 280px !important;
+  padding: 20px;
+  min-height: 100%;
+  height: 812px !important;
+}
+
+/* react quill css not working because of this ul, ol */
+/* ul,
+ol {
+  box-sizing: border-box;
+  padding: 0 !important;
+  margin: 0;
+}
+
+.MuiPaper-root ul,
+ol {
+  box-sizing: border-box;
+  margin: 0;
+
+  .menu-text {
+    margin: 0;
+  }
+} */
+
+.space-between {
+  justify-content: space-between;
+}
+
+.languageselect {
+  width: 212px;
+}
+
+.selectarea {
+  height: 40px;
+}
+
+#demo-simple-select-label {
+  top: -8px !important;
+}
+
+@media (min-width: 0px) {
+  .css-7gt10s-MuiModal-root-MuiDrawer-root {
+    display: block;
+    max-width: 310px !important;
+  }
+}
+
+.notificationdropdown {
+  right: 0%;
+  border-radius: 12px !important;
+  position: absolute;
+  top: 100%;
+  background-color: #ffff;
+  width: auto;
+  min-width: 400px;
+  max-height: 486px;
+  height: auto;
+  z-index: 1;
+  transition: all 0.3s ease-in-out;
+}
+
+.Notifiheader {
+  position: absolute;
+  top: 10%;
+  font-size: 20px;
+  font-weight: 500 !important;
+  color: #ffff;
+  padding: 0px 24px;
+}
+
+.right {
+  text-align: end !important;
+}
+
+.MuiAppBarrootscroll {
+  --Paper-shadow: none !important;
+  background-color: var(--body-background-color) !important;
+  position: sticky !important;
+  padding: 20px;
+  padding-right: 20px !important;
+  box-shadow: none !important;
+  /* box-shadow: 0px 10px 18px -2px #0000000a !important; */
+  /* animation: slideDown 0.35s ease-out; */
+}
+
+.MuiAppBarrootscrollnone {
+  background-color: var(--body-background-color) !important;
+  padding: 20px;
+  box-shadow: none !important;
+  position: sticky !important;
+  --Paper-shadow: none !important;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+.MuiTooltip-popper[data-popper-placement*='bottom'] .MuiTooltip-tooltip {
+  margin-top: 0 !important;
+  background-color: var(--transparent);
+  color: var(--primary-button-background-color);
+  margin-bottom: 0;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: unset;
+  margin-bottom: 0;
+  padding: 0;
+}
+
+@media print {
+  header {
+    display: none !important;
+  }
+  footer {
+    display: none !important;
+  }
+}

@@ -1,0 +1,38 @@
+.login-section.web-screen {
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position: center bottom;
+  background-size: cover;
+  background-image: var(--login-background-image-web);
+}
+
+.login-section.mobile-screen {
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+  background-image: var(--login-background-image-mobile);
+}
+
+.login-section {
+  .mobile-logo {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    svg {
+      width: 279px;
+      height: 29px;
+    }
+  }
+
+  .login-form {
+    position: absolute;
+    bottom: 0;
+  }
+
+  .block-button {
+    font-size: 16px;
+    height: 50px;
+  }
+}

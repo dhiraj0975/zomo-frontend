@@ -1,0 +1,66 @@
+# Do not change version. This is the version of aws buildspec, not the version of your buldspec file.
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+    commands: 
+      - cat /etc/os-release
+
+  pre_build:
+    commands:
+      - echo "Download Env File and place in respected root directory"
+      - aws ssm get-parameter --name /zomohealth-$STAGE/frontend/admin/env --with-decryption --query "Parameter.Value" --output text > admin/.env
+      - aws ssm get-parameter --name /zomohealth-$STAGE/frontend/user/env --with-decryption --query "Parameter.Value" --output text > user/.env
+
+  build:
+    commands:
+      # Build the Code    
+      - echo Build started on `date`
+      # Build the Docker Images
+      - echo "Building Docker image..."
+      - "export GITLAB_COMMIT_ID=$(aws s3api head-object --bucket $CODE_ARTIFACTS_S3_BUCKET --key $DEPLOYMENT_ARTIFACT_S3_KEY --output text --query 'Metadata.commitid')"
+      - "export BUILD_TS=$(date +'%Y-%m-%dT%H%M%S')"      
+      - export IMAGE_TAG=$BUILD_TS
+      - echo "GITLAB_COMMIT_ID - $GITLAB_COMMIT_ID"
+      - echo "Building image with tag - $IMAGE_TAG"
+      - docker images
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin 128871332685.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com
+      - docker build --file Dockerfile-admin -t $DOCKER_FRONTEND_ADMIN_SERVICE_IMAGE_REPOSITORY_URI -t $DOCKER_FRONTEND_ADMIN_SERVICE_IMAGE_REPOSITORY_URI:$IMAGE_TAG -t $DOCKER_FRONTEND_ADMIN_SERVICE_IMAGE_REPOSITORY_URI:$GITLAB_COMMIT_ID .
+      - docker build --file Dockerfile-user -t $DOCKER_FRONTEND_USER_SERVICE_IMAGE_REPOSITORY_URI -t $DOCKER_FRONTEND_USER_SERVICE_IMAGE_REPOSITORY_URI:$IMAGE_TAG -t $DOCKER_FRONTEND_USER_SERVICE_IMAGE_REPOSITORY_URI:$GITLAB_COMMIT_ID .
+      - echo "Docker image built"
+      - docker images
+
+  post_build:
+    commands:
+      - echo "Pushing Frontend Admin Docker image to ECR..."
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $DOCKER_FRONTEND_ADMIN_SERVICE_IMAGE_REPOSITORY_URI
+      - docker push $DOCKER_FRONTEND_ADMIN_SERVICE_IMAGE_REPOSITORY_URI
+      - docker push $DOCKER_FRONTEND_ADMIN_SERVICE_IMAGE_REPOSITORY_URI:$IMAGE_TAG
+      - docker push $DOCKER_FRONTEND_ADMIN_SERVICE_IMAGE_REPOSITORY_URI:$GITLAB_COMMIT_ID
+      - echo "Docker image pushed to ECR"
+      
+      - echo "Pushing Frontend User Docker image to ECR..."
+      - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $DOCKER_FRONTEND_USER_SERVICE_IMAGE_REPOSITORY_URI
+      - docker push $DOCKER_FRONTEND_USER_SERVICE_IMAGE_REPOSITORY_URI
+      - docker push $DOCKER_FRONTEND_USER_SERVICE_IMAGE_REPOSITORY_URI:$IMAGE_TAG
+      - docker push $DOCKER_FRONTEND_USER_SERVICE_IMAGE_REPOSITORY_URI:$GITLAB_COMMIT_ID
+      - echo "Docker User image pushed to ECR"
+
+      #Create configuration file for CloudFormation stack update
+      - "echo SERVICES_STACK_NAME: $SERVICES_STACK_NAME"
+      - "export FrontendAdminImageRepositoryUri=$(aws cloudformation describe-stacks --stack-name $SERVICES_STACK_NAME --output text --query \"Stacks[0].Parameters[?ParameterKey=='FrontendAdminImageRepositoryUri'].ParameterValue\" )"
+      - "export FrontendAdminImageRepositoryTag=$IMAGE_TAG"
+      - "export FrontendUserImageRepositoryUri=$(aws cloudformation describe-stacks --stack-name $SERVICES_STACK_NAME --output text --query \"Stacks[0].Parameters[?ParameterKey=='FrontendUserImageRepositoryUri'].ParameterValue\" )"
+      - "export FrontendUserImageRepositoryTag=$IMAGE_TAG"
+      - "export Stage=$(aws cloudformation describe-stacks --stack-name $SERVICES_STACK_NAME --output text --query \"Stacks[0].Parameters[?ParameterKey=='Stage'].ParameterValue\" )"
+      - 'echo "{\"Parameters\" : { \"FrontendAdminImageRepositoryUri\" : \"$FrontendAdminImageRepositoryUri\", \"FrontendAdminImageRepositoryTag\" : \"$FrontendAdminImageRepositoryTag\", \"FrontendUserImageRepositoryUri\" : \"$FrontendUserImageRepositoryUri\", \"FrontendUserImageRepositoryTag\" : \"$FrontendUserImageRepositoryTag\", \"Stage\" : \"$Stage\"}}" > cfn-services-config.json'
+      - aws cloudformation get-template --stack-name $SERVICES_STACK_NAME --query TemplateBody --output text --region $AWS_DEFAULT_REGION > cfn-services-template.yml
+      - "echo $IMAGE_TAG > imageTag.txt"
+
+artifacts:
+  files:
+    - cfn-services-config.json
+    - cfn-services-template.yml
+    - imageTag.txt
+

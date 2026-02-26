@@ -1,0 +1,34 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 20
+    commands:
+      - echo Installing source NPM dependencies...
+#      - npm install
+
+  pre_build:
+    commands:
+      - echo "Download Env File and place in respected root directory"
+      - aws ssm get-parameter --name /zomohealth-dev/frontend/admin/env --with-decryption --query "Parameter.Value" --output text > admin/.env
+      - aws ssm get-parameter --name /zomohealth-dev/frontend/user/env --with-decryption --query "Parameter.Value" --output text > user/.env
+  
+  build:
+    commands:
+#      - npm run build --prefix admin
+#      - npm run build --prefix user
+
+
+artifacts:
+  files:
+    - '**/*'
+
+#cache:
+#  paths:
+#    - 'node_modules/**/*' # Cache `node_modules` for faster `yarn` or `npm i`
+
+#cache:
+# paths:
+#    - node_modules
+    

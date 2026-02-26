@@ -1,0 +1,295 @@
+/* globals.css */
+:root {
+  --theme-color: #209985;
+  --theme-text-color: #fff;
+  --theme-opacity-20: #20998533;
+  --theme-opacity-10: #2099851a;
+  --theme-opacity-4: #2099850a;
+  --transparent: transparent;
+  --white-color: #ffffff;
+  --black-color: #000000;
+  --body-background-color: #f1f7f8;
+  --body-text-color: #2a4a50;
+  --card-background-color: #ffffff;
+  --header-background-color: #f1fcf8;
+  --card-text-color: #00161e;
+  --input-border-color: #3d6369;
+  /* --input-background-color: #ffffff; */
+  --primary-button-background-color: #209985;
+  --primary-button-back-opacity: #20998533;
+  --primary-button-text-color: #ffffff;
+  --disable-button-color: #d9214e;
+  --heading-color: #209985;
+  --heading-opacity: #20998530;
+  --link-color: #209985;
+  --secondary-button-background-color: #162f3f;
+  --secondary-button-text-color: #000000;
+  --error-text-color: #f44336;
+  --success-text-color: #50cd89;
+  /* --black-primary-text-color: #ffffff; */
+  --border-color: #527f85;
+  --border-color-light: #6f9b9f;
+  --placeholder-text-color: #527f85;
+  --input-text-color: #1b343a;
+  --box-input-label-color: #757575;
+  --box-input-border-color: #527f85;
+  --login-label-color: #757575;
+  --back-button-color: #b5b5c3;
+  --light-text-color: #b5b5c3;
+  --module-card-back-color: #f1f7f8;
+  --module-card-light-text-color: #184942;
+  --black-color: #181c32;
+  --field-disabled-text-color: #b5b5c3;
+  --dropdown-bg-color: #ffffff;
+  /* --svg--back--color: #f6f6f6; */
+  /* --filter--invert: invert(0); */
+  --light-icon-color: #527f85;
+  --chip-text-color: #000000;
+  --chip-back-color: #f9f9f9;
+  --table-text-color: #111827;
+  --table-background-color: #2099850a;
+  --skeletan-color: rgba(0, 0, 0, 0.11);
+  --dashboard-plan-card: #f1f7f8;
+  --icon-color: #209985;
+  --icon-opacity: #20998530;
+  --progress-bar-color: #209985;
+  --progress-bar-back-opacity: #2099851a;
+  --tab-back-color: #f5f5f5;
+  /* --select-background-icon-color: #e8e8eb; */
+  --linear-gradient: linear-gradient(180deg,
+      color-mix(in srgb, var(--primary-button-background-color), #fff 10%),
+      color-mix(in srgb, var(--primary-button-background-color), #000 50%));
+  --svg-text-color: #000;
+  --action-background-color: #b5cdd180;
+  --icon-default-color: #6b7280;
+  --light-color: #6b7280;
+  --shadow-popover: 0px 4px 4px 0px rgba(0, 0, 0, 0.078);
+  --login-background-color: #00161e;
+  --incard-background-color: #fcfcfc;
+  --fitness-cards-background-color: #fafafa;
+  --flip-card-chip-bgcolor: #ebebeb;
+  --color-circle-progress-stroke: #f5f6fa;
+  --dim-font-text-color: #919191;
+  --progress_hra_low_color: #6ca540;
+  --progress_hra_mod_color: #ffb848;
+  --progress_hra_high_color: #ff8b38;
+  --progress_hra_very_high_color: #b76931;
+  --progress_very_high_color: #734702;
+  --light-svg-color: #D9D9D9;
+
+  --bar-chart-text-color: #2a4a50;
+  --bar-chart-border-color: #D9D9D9;
+  --bar-chart-tooltip-background-color: rgba(255, 255, 255, 0.4);
+  --bar-chart-band-color: rgba(0, 0, 0, 0.05);
+}
+
+[data-theme='dark'] {
+  --theme-color: #a2eddb;
+  --theme-text-color: #209985;
+  --theme-opacity-20: #a2eddb33;
+  --theme-opacity-10: #a2eddb1a;
+  --theme-opacity-4: #00161e;
+  --transparent: transparent;
+  --body-background-color: #00161e;
+  --body-text-color: #d0d5dd;
+  --icon-default-color: #ffffff;
+  --light-color: #90b3b7;
+  --card-background-color: #1b343a;
+  --header-background-color: #001218;
+  --card-text-color: #fff;
+  /* --dark-card-backgrourgb(12, 12, 12)r: #1f2527; */
+  --input-border-color: #a2eddb;
+  /* --input-background-color: #00161E; */
+  --primary-button-background-color: #a2eddb;
+  --primary-button-text-color: #1b343a;
+  --primary-button-back-opacity: #a2eddb40;
+  --disable-button-color: #d9214e;
+  --heading-color: #a2eddb;
+  --heading-opacity: #a2eddb30;
+  --link-color: #a2eddb;
+  --secondary-button-background-color: #e4e4e4;
+  --secondary-button-text-color: #3d3b56;
+  --error-text-color: #f44336;
+  --success-text-color: #50cd89;
+  --placeholder-text-color: #90b3b7;
+  --input-text-color: #d6e4e7;
+  --box-input-label-color: #828486;
+  --box-input-border-color: #3d6369;
+  --border-color: #527f85;
+  --border-color-light: #e8f8eb;
+  --light-text-color: #abadaf;
+  --module-card-back-color: #00161e;
+  --module-card-light-text-color: #d6e4e7;
+  --field-disabled-text-color: #abadaf8a;
+  /* --svg--back--color: #1b343a; */
+  /* --filter--invert: invert(1); */
+  --dropdown-bg-color: #1f2527;
+  --light-icon-color: #d6e4e7;
+  --chip-text-color: #000000;
+  --chip-back-color: #f9f9f9;
+  --table-text-color: #fff;
+  --skeletan-color: rgba(255, 255, 255, 0.13);
+  --icon-color: #a2eddb;
+  --icon-opacity: #a2eddb30;
+  --tab-back-color: #0e1012;
+  --progress-bar-color: #a2eddb;
+  --progress-bar-back-opacity: #a2eddb1a;
+  --dashboard-plan-card: #00161e;
+  /* --select-background-icon-color: #1b343a; */
+  --progress_hra_low_color: #6ca540;
+  --progress_hra_mod_color: #ffb848;
+  --progress_hra_high_color: #ff8b38;
+  --progress_hra_very_high_color: #b76931;
+  --progress_very_high_color: #734702;
+  --table-background-color: #a2eddb0a;
+  --svg-text-color: #d6e4e7;
+  --action-background-color: #3d636980;
+  --shadow-popover: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  --login-background-color: #00161e;
+  --incard-background-color: #00161e;
+  --fitness-cards-background-color: #00161e;
+  --flip-card-chip-bgcolor: #ebebeb;
+  --color-circle-progress-stroke: #f5f6fa57;
+  --dim-font-text-color: #919191;
+  --light-svg-color: #D9D9D9;
+
+  --bar-chart-text-color: #2a4a50;
+  --bar-chart-border-color: #a2eddb;
+  --bar-chart-tooltip-background-color: #a2eddb;
+  --bar-chart-band-color: #3d636980;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+}
+
+body {
+  padding: 0;
+  margin: 0;
+  height: 100%;
+  /* overflow: auto !important; */
+}
+
+html,
+body {
+  /* max-width: 100vw; */
+  width: 100%;
+  background: var(--body-background-color) !important;
+  color: var(--body-text-color) !important;
+  /* font-family: 'Roboto', sans-serif; */
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--primary-button-back-opacity);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--primary-button-background-color);
+}
+
+::selection {
+  background-color: var(--primary-button-background-color);
+  color: var(--primary-button-text-color);
+  fill: var(--primary-button-text-color);
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+input[type='password']::-ms-reveal,
+input[type='password']::-ms-clear {
+  display: none;
+}
+
+#table-actions-tooltip>.MuiTooltip-tooltip {
+  background-color: var(--transparent);
+  color: var(--primary-button-background-color);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: unset;
+  margin-bottom: 0;
+}
+
+.MuiTooltip-popper[data-popper-placement*='bottom'] .MuiTooltip-tooltip {
+  background-color: rgba(97, 97, 97, 0.92) !important;
+  color: #fff !important;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: unset;
+  margin-bottom: 0;
+  max-width: 200px;
+  padding: 8px 12px !important;
+}
+
+.animate-login {
+  position: relative;
+  /* Ensure ::after is positioned relative to the button */
+  overflow: hidden;
+  /* Clip ::after to the button's bounds */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.animate-login::after {
+  content: '';
+  position: absolute;
+  width: 100px;
+  border-radius: 5%;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #a2eddb10;
+  z-index: 1;
+  animation: background-wave 1500ms ease-in-out infinite;
+  -webkit-filter: blur(5px);
+  -moz-filter: blur(5px);
+  -o-filter: blur(5px);
+  -ms-filter: blur(5px);
+  filter: blur(5px);
+}
+
+@keyframes background-wave {
+  0% {
+    transform: translateX(-70vh);
+  }
+
+  100% {
+    transform: translateX(70vh);
+  }
+}
+
+.recharts-layer,
+.recharts-pie-sector,
+.recharts-sector:focus {
+  outline: none !important;
+}
+
+.textarea {
+  overflow: auto !important;
+}
+
+.MuiDateRangeCalendar-root {
+  &>div:first-child {
+    display: none !important;
+  }
+}
+.hide-scroll-bar {
+  overflow: auto; /* or scroll, as needed */
+  -ms-overflow-style: none;  /* IE and Edge (legacy) */
+  scrollbar-width: none;     /* Firefox */
+}
+
+.hide-scroll-bar::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari, Opera */
+}

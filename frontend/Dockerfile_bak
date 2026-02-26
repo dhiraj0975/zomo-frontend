@@ -1,0 +1,32 @@
+# Use a base Node.js image from the Docker Hub
+FROM public.ecr.aws/docker/library/node:20
+
+# Create and set the working directory inside the container
+WORKDIR /app
+
+# Copy the entire codebase into the working directory
+COPY . .
+
+# Copy package.json and package-lock.json to the working directory
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Build Projects
+
+RUN npm run build --prefix admin
+RUN npm run build --prefix user
+
+# Copy tsconfig.json files from subfolders to the working directory
+#COPY backend/tsconfig.json backend/
+#COPY microservices/zomo_postcode_microservice/tsconfig.json microservices/zomo_postcode_microservice/
+
+# Expose the port the app runs on
+EXPOSE 8080
+EXPOSE 8081
+
+# Define the command to start the Node.js applications in the respective subfolders
+#CMD ["sh", "-c", "cd backend && npm start & cd ../microservices/zomo_postcode_microservice && npm start"]
+#CMD npm run start:prod --prefix backend && npm run start:prod  --prefix microservices/zomo_postcode_microservice
+CMD ["bash", "./scripts/start.sh"]

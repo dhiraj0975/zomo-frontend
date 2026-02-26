@@ -1,0 +1,120 @@
+:root {
+  --color-transparent: transparent;
+  --color-body-background: #F1F7F8;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-text-green: #50CD89;
+  --color-gray: #7E8299;
+  --color-blue: #258DCE;
+  --color-dark-gray: #6B7280;
+
+  --color-info-icon: #B5B5C3;
+  --color-common-text: #1A1E23;
+  --color-common-icon: #209985;
+  --color-highlighted-text: #cffff4;
+  --color-common-border: #dbddde;
+  --color-avatar-background: #cbfff5;
+  --color-disabled-day-color: rgba(0, 0, 0, 0.25);
+
+  --color-icon-button-hover: #D6E4E7;
+  --color-icon-button-svg: #2A4A50;
+
+  --color-login-title: #184942;
+  --color-login-content: #1A2932;
+  --color-login-input-border: #527F85;
+  --color-login-input-background: #00161E;
+  --color-background-login-button: linear-gradient(90deg, #209985 0.06%, #2A4A50 99.94%);
+  --login-background-image-web: url(/images/auth/bg.png);
+  --login-background-image-mobile: url(/images/auth/mobile_bg.png);
+
+  --color-breadcrumbs-title: #00161E;
+  --color-breadcrumbs-menu: #90B3B7;
+
+  --color-footer-background: #D6E4E7;
+
+  --color-sidebar-background: #00161E;
+  --color-sidebar-hover-menu-background: #1b3439;
+  --color-sidebar-menu-text: #D0D5DD;
+  --color-sidebar-active-menu-text: #A2EDDB;
+  --color-sidebar-border: #1B343A;
+
+  --color-input-text-border: #2A4A50;
+  --color-common-border-focused: #209985;
+  --color-input-background: #F1F7F8;
+  --color-input-text-placeholder: #2A4A50;
+  --color-select-box-items-hover: #D6E4E7;
+  --color-select-box-chip-background:#D6E4E7;
+  --color-select-box-chip-text: #209985;
+
+  --color-tab-active-background: #D6E4E7;
+  --color-tab-text: #2A4A50;
+  --color-tab-active-text: #209985;
+
+  --color-table-border: #D6E4E7;
+  --color-table-head-text: #209985;
+  --color-table-body-text: #6F9B9F;
+  --color-table-odd-col: #ffffff;
+  --color-table-pagination-text: #90B3B7;
+  --color-table-pagination-arrow: #90B3B7;
+  --color-table-pagination-hover-background: #D6E4E7;
+  --color-table-pagination-hover-text: #209985;
+  --color-table-pagination-active-background: #209985;
+  --color-table-action-button-background: #D6E4E7;
+  --color-table-action-button-hover-background: #209985;
+
+  --color-switch-button-background: #EBEDF3;
+  --color-switch-button-background-active: #209985;
+
+  --color-button-background-primary: #3DC4AC;
+  --color-button-background-primary-opacity: #A8D8CF;
+  --color-button-background-secondary: #D6E4E7;
+  --color-button-text-secondary: #2A4A50;
+  --color-button-background-alt: #209985;
+
+  --color-link: #009ef6;
+
+  --color-stepper-icon: #0000001f;
+  --color-stepper-text: #00000061;
+
+  --shadow-header: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  --shadow-tab: 0px 5px 3px 0px rgba(70, 78, 95, 0.02);
+  --color-background-reset-password-button: linear-gradient(90deg, #209985 0%, #1AB394 50%, #25C0A8 100%);
+  --shadow-popover: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  
+  --color-title: #5e6278;
+  --color-label: #2C3E50;
+  --color-box-background: #D6E4E7;
+  --color-circle-progress-stroke: #F5F6FA;
+  
+  --color-text-success: #4CAF50;
+  --color-text-pending: #FFC107;
+  --color-icon-check: #50cd89;
+  --color-icon-file-check: #2E7D32;
+
+  --color-time-text: #828486;
+  --color-text-drop-zone: #666666;
+  --color-text-error: #f1416c;
+
+  --width-sidebar: 265px;
+  --height-header: 74px;
+  --height-footer: 60px;
+}
+
+[data-theme="dark"] {
+  --color-transparent: transparent;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+}
+
+p {
+  margin: 0
+}
+
+html {
+  height: 100%;
+  width: 100%;
+}

@@ -1,0 +1,676 @@
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.cursor-grab {
+  cursor: grab;
+}
+
+.opacity8 {
+  opacity: 0.8;
+}
+
+.last-child-margin-bottom {
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.word-break {
+  word-break: break-all;
+}
+
+.user-select {
+  user-select: none;
+}
+
+.MuiTableCell-root.vertical-top {
+  vertical-align: top;
+}
+
+.pointer-events {
+  pointer-events: none;
+}
+
+.ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.text-decoration {
+  text-decoration: underline;
+}
+
+.input-label-visibility-hidden .display-inline-flex {
+  visibility: hidden;
+}
+
+/* Display Flex CSS */
+.display-inline-flex {
+  display: inline-flex;
+}
+
+.display-flex {
+  display: flex;
+}
+
+.display-none {
+  display: none;
+}
+
+.flex-justify-align {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-column-justify-align {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-justify-space-between {
+  display: flex;
+  justify-content: space-between;
+}
+
+.flex-justify-space-between-align {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-end-align {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.flex-align-center {
+  display: flex;
+  align-items: center;
+}
+
+.flex-justify-flex-end {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.flex-justify-center {
+  display: flex;
+  justify-content: center;
+}
+
+.flex-column-justify-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.flex-column-align-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-column-flex-1 {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0%;
+}
+/* End */
+
+/* Image Tag CSS */
+.image-border-radius-50 {
+  border-radius: 50%;
+}
+
+.image-border-radius-6 {
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.image-width-auto-max-width {
+  max-width: 100%;
+  width: auto;
+  height: auto;
+}
+
+.image-width-338-height-220 {
+  max-width: 338px;
+  max-height: 220px;
+
+  @media (min-width: 320px) and (max-width: 639px) {
+    max-width: 100%;
+    max-height: 100%;
+  }
+}
+
+.image-width-auto-max-block {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  height: 100%;
+}
+
+.image-object-fit-cover {
+  object-fit: cover;
+}
+
+.image-block {
+  display: block;
+}
+
+.profile-image {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.challenges-icon {
+  transition: transform 0.3s ease-in-out;
+}
+
+.challenges-icon:hover {
+  transform: scale(1.3);
+}
+
+.challenges-icon.active {
+  filter: brightness(0.8);
+}
+
+.mr-10 {
+  margin-right: 10px;
+}
+/* End */
+
+/* Table CSS */
+.expand-table-padding {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.expand-table-bg-white {
+  background-color: var(--color-transparent) !important;
+}
+
+.expand-table-bg-gray {
+  background-color: var(--color-table-odd-col) !important;
+}
+/* End */
+
+// Notistack
+.notistack-CollapseWrapper {
+  max-width: 500px;
+
+  .notistack-MuiContent {
+    padding-left: 10px;
+    padding-right: 40px;
+  }
+
+  .MuiButtonBase-root.MuiIconButton-root {
+    position: absolute;
+    top: 50%;
+    right: -3%;
+    transform: translate(-50%, -50%);
+  }
+}
+// End
+
+// Z-Index
+.sidebar-section {
+  z-index: 7;
+}
+
+.MuiPopper-root.MuiAutocomplete-popper {
+  z-index: 8;
+}
+
+.header-section {
+  z-index: 9;
+}
+
+.MuiModal-root,
+.MuiDrawer-root {
+  z-index: 10 !important;
+}
+
+.MuiModal-root ~ .MuiAutocomplete-popper {
+  z-index: 11;
+}
+
+.content-loader {
+  z-index: 12;
+}
+
+.page-loader {
+  z-index: 13;
+}
+// End
+
+// Table Action Button Tooltip
+#table-actions-tooltip {
+  .MuiTooltip-tooltip {
+    background-color: var(--color-transparent);
+    color: var(--color-button-background-alt);
+    font-size: 14px;
+    font-weight: 500;
+    font-family: unset;
+    margin-bottom: 0;
+  }
+}
+// End
+
+// Common Tooltip
+#common-tooltip {
+  .MuiTooltip-tooltip {
+    color: var(--color-common-text);
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-popover);
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: unset;
+    margin-bottom: 5px;
+    padding: 10px 12px;
+    line-height: 20.02px;
+    max-width: 400px;
+  }
+
+  ul {
+    padding-left: 20px;
+    margin: 0;
+  }
+}
+// End
+
+// Icons Button
+.MuiButtonBase-root.MuiIconButton-root:hover {
+  background-color: var(--color-icon-button-hover);
+}
+
+.MuiButtonBase-root.MuiIconButton {
+  svg {
+    fill: var(--color-icon-button-svg);
+  }
+}
+
+.default.MuiButtonBase-root.MuiIconButton-root:hover {
+  background-color: var(--IconButton-hoverBg);
+}
+
+.default.MuiButtonBase-root.MuiIconButton {
+  svg {
+    fill: var(--color-white);
+  }
+}
+// End
+
+// DatePicker CSS
+.date-picker-wrapper {
+  .MuiFormControl-root {
+    width: 100%;
+  }
+}
+
+.MuiPickersSectionList-root {
+  font-weight: 500;
+  font-size: 14px !important;
+  opacity: 1 !important;
+}
+
+.MuiPickersLayout-root {
+  box-shadow: var(--shadow-popover);
+  border-radius: 6px;
+
+  .Mui-disabled {
+    color: var(--color-disabled-day-color) !important;
+    pointer-events: none;
+  }
+
+  .MuiPickersToolbar-root {
+    .MuiTypography-overline {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--color-title);
+    }
+
+    .MuiDatePickerToolbar-title {
+      font-size: 30px;
+      font-weight: 400;
+      color: var(--color-title);
+    }
+  }
+
+  .MuiPickersLayout-contentWrapper {
+    .MuiButtonBase-root.MuiPickersDay-root {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-title);
+
+      &:hover {
+        background-color: var(--color-button-background-alt);
+        color: var(--color-white);
+      }
+    }
+
+    .MuiButtonBase-root.MuiPickersDay-root.Mui-selected {
+      background-color: var(--color-button-background-alt);
+      color: var(--color-white);
+      border: none;
+    }
+
+    .MuiYearCalendar-button,
+    .MuiMonthCalendar-button {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-title);
+
+      &:hover {
+        background-color: var(--color-button-background-alt);
+        color: var(--color-white);
+      }
+    }
+
+    .MuiYearCalendar-button.Mui-selected,
+    .MuiMonthCalendar-button.Mui-selected {
+      background-color: var(--color-button-background-alt);
+      color: var(--color-white);
+    }
+
+    .MuiTypography-root.MuiDayCalendar-weekDayLabel,
+    .MuiPickersCalendarHeader-labelContainer {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--color-title);
+    }
+
+    .MuiPickersCalendarHeader-root {
+      svg {
+        fill: var(--color-title);
+      }
+    }
+
+    .MuiClock-pin,
+    .MuiClockPointer-root,
+    .MuiClockPointer-thumb {
+      background-color: var(--color-button-background-alt);
+      border-color: var(--color-button-background-alt);
+      color: var(--color-white);
+    }
+  }
+
+  .MuiDialogActions-root {
+    padding: 16px 24px;
+    padding-top: 0;
+
+    .MuiButtonBase-root.MuiButton-root:nth-child(1) {
+      text-transform: capitalize;
+      font-size: 15px;
+      font-weight: 500;
+      border-radius: 6px;
+      background: var(--color-button-background-secondary);
+      color: var(--color-button-text-secondary);
+      border: 1px solid var(--color-button-background-secondary);
+      text-transform: capitalize;
+      font-family: unset;
+      padding: 10px 15px;
+      height: 40px;
+      width: 85px;
+    }
+    .MuiButtonBase-root.MuiButton-root:nth-child(2) {
+      text-transform: capitalize;
+      font-size: 15px;
+      font-weight: 500;
+      border-radius: 6px;
+      background: var(--color-button-background-alt);
+      color: var(--color-white);
+      border: 1px solid var(--color-button-background-alt);
+      text-transform: capitalize;
+      font-family: unset;
+      padding: 10px 15px;
+      height: 40px;
+      width: 85px;
+    }
+  }
+}
+// End
+
+// Auto Complete Drop Down
+.MuiPaper-root.MuiAutocomplete-paper {
+  font-size: 14px;
+  font-weight: 500;
+  font-family: unset;
+  color: var(--color-input-text-border);
+  box-shadow: var(--shadow-popover);
+  border-radius: 6px;
+
+  .MuiAutocomplete-listbox .MuiAutocomplete-option.Mui-focused {
+    background-color: var(--color-select-box-items-hover);
+  }
+
+  .MuiAutocomplete-option[aria-selected='true'] {
+    background-color: var(--color-select-box-items-hover);
+  }
+
+  .MuiListSubheader-root {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-button-background-alt);
+    line-height: 30px;
+  }
+
+  .MuiAutocomplete-groupUl {
+    margin-top: 0;
+  }
+
+  .MuiAutocomplete-groupUl .MuiAutocomplete-option {
+    padding-left: 30px;
+  }
+}
+// End
+
+// Popover CSS
+.MuiPaper-root.MuiPopover-paper {
+  box-shadow: var(--shadow-popover);
+  border-radius: 6px;
+}
+// End
+
+// Tinymce CSS
+.tox .tox-tbtn:focus::after,
+.tox .tox-tbtn--enabled:focus::after,
+.tox .tox-tbtn:focus::after {
+  box-shadow: none !important;
+}
+// End
+
+// Loading Dots... CSS
+.loading-text {
+  position: relative;
+  display: inline-block;
+}
+
+.loading-text::after {
+  content: '...';
+  animation: dots 1.5s steps(5, end) infinite;
+}
+
+@keyframes dots {
+  0%,
+  20% {
+    content: '';
+  }
+  40% {
+    content: '.';
+  }
+  60% {
+    content: '..';
+  }
+  80%,
+  100% {
+    content: '...';
+  }
+}
+//End
+
+// Quizzes Summary animation //
+.quiz-score {
+  height: 50%;
+  width: 50%;
+  background: var(--color-white);
+  margin: auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.quiz-score:before,
+.quiz-score:after {
+  content: '';
+  position: absolute;
+  height: 40%;
+  width: 40%;
+  background-color: var(--color-white);
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.quiz-score:before {
+  animation: quiz-score 2s linear infinite;
+}
+
+.quiz-score:after {
+  animation: quiz-score 2s 1s linear infinite;
+}
+
+@keyframes quiz-score {
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+//End
+
+// Common CSS
+.hide {
+  display: none;
+}
+
+.disabled {
+  pointer-events: none;
+}
+
+.expand-icon {
+  width: 40px;
+  height: 40px;
+  padding: 0 !important;
+
+  svg {
+    color: var(--color-input-text-placeholder);
+  }
+}
+
+.expand-icon.hide {
+  visibility: hidden;
+}
+
+.visibility-hidden {
+  visibility: hidden;
+}
+
+.svg-min-width-12 {
+  min-width: 12px;
+}
+
+.svg-min-width-16 {
+  min-width: 16px;
+}
+
+.svg-min-width-20 {
+  min-width: 22px;
+}
+
+.svg-min-width-24 {
+  min-width: 24px;
+}
+
+img,
+a {
+  user-drag: none;
+  -webkit-user-drag: none;
+}
+
+input[type='password']::-ms-reveal,
+input[type='password']::-ms-clear {
+  display: none;
+}
+//End
+
+// Scrollbar CSS
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+
+  @media (min-width: 320px) and (max-width: 767px) {
+    width: 3px;
+    height: 5px;
+  }
+}
+
+::-webkit-scrollbar-track {
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c5c5c5;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6d6b6b;
+}
+
+::selection {
+  color: var(--color-white);
+  background: var(--color-common-icon);
+}
+//End
+
+// Loading Dots... CSS
+.loading-text {
+  position: relative;
+  display: inline-block;
+}
+
+.loading-text::after {
+  content: '...';
+  animation: dots 1.5s steps(5, end) infinite;
+}
+
+@keyframes dots {
+  0%,
+  20% {
+    content: '';
+  }
+  40% {
+    content: '.';
+  }
+  60% {
+    content: '..';
+  }
+  80%,
+  100% {
+    content: '...';
+  }
+}
+//End
